@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: project-cloud-postgres
+    environment:
+      POSTGRES_DB: project_cloud
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+    ports:
+      # Host 5433 to avoid clashing with a local Postgres on 5432
+      - "5433:5432"
+    volumes:
+      - project_cloud_pgdata:/var/lib/postgresql/data
+
+volumes:
+  project_cloud_pgdata:
